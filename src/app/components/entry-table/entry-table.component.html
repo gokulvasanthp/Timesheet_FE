@@ -1,0 +1,33 @@
+<div class="bg-white rounded-lg shadow overflow-hidden">
+  <div class="px-6 py-4 border-b border-gray-200">
+    <h2 class="text-lg font-semibold text-gray-900">Recent Timesheet Entries</h2>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Date</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Project</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Hours</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr *ngFor="let entry of entries" class="hover:bg-gray-50 transition">
+          <td class="px-6 py-4 text-sm text-gray-900">{{ entry.date }}</td>
+          <td class="px-6 py-4 text-sm text-gray-900">{{ entry.project }}</td>
+          <td class="px-6 py-4 text-sm text-gray-900">{{ entry.hours }}</td>
+          <td class="px-6 py-4 text-sm">
+            <span 
+              [class]="'px-3 py-1 rounded-full text-xs font-medium ' + getStatusClass(entry.status)"
+              >{{ entry.status | titlecase }}</span>
+          </td>
+          <td class="px-6 py-4 text-sm">
+            <button (click)="onEdit(entry)" class="text-indigo-600 hover:text-indigo-800 font-medium">Edit</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+  <app-stats></app-stats>
+</div>
+
+<!-- Add Entry Form -->
+<div class="mb-8">
+  <app-entry-form (entryAdded)="onEntryAdded($event)"></app-entry-form>
+</div>
+
+<!-- Timesheet Table -->
+<app-entry-table [entries]="timesheetEntries" (edit)="onEditEntry($event)"></app-entry-table>

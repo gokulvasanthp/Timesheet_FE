@@ -1,0 +1,61 @@
+<div class="bg-white rounded-lg shadow-md p-6">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-bold text-gray-900">{{ currentMonth }}</h2>
+    <div class="flex gap-2">
+      <button 
+        (click)="previousMonth()" 
+        class="p-2 hover:bg-gray-100 rounded transition"
+        aria-label="Previous month">
+        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button 
+        (click)="nextMonth()" 
+        class="p-2 hover:bg-gray-100 rounded transition"
+        aria-label="Next month">
+        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Day Headers -->
+  <div class="grid grid-cols-7 gap-2 mb-4">
+    <div class="text-center text-sm font-semibold text-gray-600">Sun</div>
+    <div class="text-center text-sm font-semibold text-gray-600">Mon</div>
+    <div class="text-center text-sm font-semibold text-gray-600">Tue</div>
+    <div class="text-center text-sm font-semibold text-gray-600">Wed</div>
+    <div class="text-center text-sm font-semibold text-gray-600">Thu</div>
+    <div class="text-center text-sm font-semibold text-gray-600">Fri</div>
+    <div class="text-center text-sm font-semibold text-gray-600">Sat</div>
+  </div>
+
+  <!-- Calendar Days -->
+  <div class="grid grid-cols-7 gap-2">
+    <button 
+      *ngFor="let day of calendarDays" 
+      [class.bg-indigo-600]="day.isToday"
+      [class.text-white]="day.isToday"
+      [class.bg-gray-100]="!day.currentMonth && !day.isToday"
+      [class.text-gray-400]="!day.currentMonth && !day.isToday"
+      [class.hover:bg-indigo-100]="day.currentMonth && !day.isToday"
+      class="p-2 text-sm font-medium rounded transition relative">
+      {{ day.date }}
+      <div 
+        *ngIf="day.entries && day.entries > 0" 
+        class="absolute top-1 right-1 w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+    </button>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="mt-6 pt-6 border-t border-gray-200">
+    <div class="text-sm text-gray-600 mb-2">
+      <span class="font-semibold">8</span> entries this month
+    </div>
+    <div class="w-full bg-gray-200 rounded-full h-2">
+      <div class="bg-indigo-600 h-2 rounded-full" style="width: 65%"></div>
+    </div>
+  </div>
+</div>

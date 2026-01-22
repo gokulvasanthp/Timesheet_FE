@@ -1,0 +1,93 @@
+<div class="space-y-6">
+  <!-- Calendar Header -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-900">Calendar {{ currentMonth }}</h2>
+      <div class="flex gap-2">
+        <button 
+          (click)="previousMonth()" 
+          class="p-2 hover:bg-gray-100 rounded-lg transition">
+          <svg class="w-6 h-6 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button 
+          (click)="nextMonth()" 
+          class="p-2 hover:bg-gray-100 rounded-lg transition">
+          <svg class="w-6 h-6 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Day Headers -->
+    <div class="grid grid-cols-7 gap-2 mb-4">
+      <div class="text-center text-sm font-semibold text-gray-600 py-2">Sun</div>
+      <div class="text-center text-sm font-semibold text-gray-600 py-2">Mon</div>
+      <div class="text-center text-sm font-semibold text-gray-600 py-2">Tue</div>
+      <div class="text-center text-sm font-semibold text-gray-600 py-2">Wed</div>
+      <div class="text-center text-sm font-semibold text-gray-600 py-2">Thu</div>
+      <div class="text-center text-sm font-semibold text-gray-600 py-2">Fri</div>
+      <div class="text-center text-sm font-semibold text-gray-600 py-2">Sat</div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="grid grid-cols-7 gap-2">
+      <button 
+        *ngFor="let day of calendarDays" 
+        [class.bg-indigo-600]="day.isToday"
+        [class.text-white]="day.isToday"
+        [class.bg-gray-100]="!day.currentMonth && !day.isToday"
+        [class.text-gray-400]="!day.currentMonth && !day.isToday"
+        [class.bg-indigo-50]="day.currentMonth && !day.isToday && !day.isToday"
+        [class.hover:bg-indigo-100]="day.currentMonth && !day.isToday"
+        class="p-4 h-24 rounded-lg transition border border-gray-200 text-left relative flex flex-col">
+        <span class="font-semibold">{{ day.date }}</span>
+        <div *ngIf="day.entries && day.entries > 0" class="mt-auto">
+          <span class="text-xs bg-green-500 text-white px-2 py-1 rounded">
+            {{ day.entries }} entries
+          </span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-lg font-semibold text-gray-900 mb-4">Legend</h3>
+    <div class="space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 bg-indigo-600 rounded"></div>
+        <span class="text-gray-700">Today</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 bg-indigo-50 rounded border border-gray-200"></div>
+        <span class="text-gray-700">Current month</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 bg-green-500 rounded"></div>
+        <span class="text-gray-700">Has entries</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Summary -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-lg font-semibold text-gray-900 mb-4">Monthly Summary</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="text-center">
+        <p class="text-gray-600 text-sm mb-2">Total Entries</p>
+        <p class="text-3xl font-bold text-indigo-600">{{ getTotalEntries() }}</p>
+      </div>
+      <div class="text-center">
+        <p class="text-gray-600 text-sm mb-2">Days with Entries</p>
+        <p class="text-3xl font-bold text-green-600">{{ getDaysWithEntries() }}</p>
+      </div>
+      <div class="text-center">
+        <p class="text-gray-600 text-sm mb-2">Completion Rate</p>
+        <p class="text-3xl font-bold text-orange-600">{{ getCompletionRate() }}%</p>
+      </div>
+    </div>
+  </div>
+</div>

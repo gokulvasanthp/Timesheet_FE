@@ -1,0 +1,53 @@
+<div class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex items-center gap-2">
+        <button 
+          (click)="toggleMenuSidebar()"
+          class="p-2 rounded-lg hover:bg-gray-100 transition lg:hidden">
+          <svg class="w-6 h-6 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <button 
+          (click)="toggleMenuSidebar()"
+          class="flex items-center gap-2 cursor-pointer">
+          <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-lg">T</span>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-900">Timesheet</h1>
+        </button>
+      </div>
+      <div class="relative">
+        <button 
+          (click)="toggleUserMenu()" 
+          class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-gray-100 transition">
+          <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+            JD
+          </div>
+          <span class="text-gray-700 font-medium hidden sm:inline">John Doe</span>
+          <svg 
+            class="w-4 h-4 text-gray-600 transition" 
+            [class.rotate-180]="userMenuOpen" 
+            xmlns="http://www.w3.org/2000/svg" 
+            fill="none" 
+            viewBox="0 0 24 24" 
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </button>
+        
+        <!-- User Dropdown Menu -->
+        <div 
+          *ngIf="userMenuOpen" 
+          class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2">
+          <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition">My Profile</a>
+          <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition">Settings</a>
+          <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition">My Projects</a>
+          <div class="border-t border-gray-200 my-2"></div>
+          <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
