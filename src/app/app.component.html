@@ -15,22 +15,22 @@
     [class.ml-64]="isMenuOpen"
     class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-all duration-300 ease-in-out">
     <!-- Home View (Default) - No Calendar -->
-    <div *ngIf="currentView === 'home'">
-      <app-home-view 
-        [timesheetEntries]="timesheetEntries"
-        (entryAdded)="onEntryAdded($event)"
-        (entryEdited)="onEditEntry($event)">
-      </app-home-view>
-    </div>
-
-    <!-- Dashboard View - No Calendar -->
-    <div *ngIf="currentView === 'dashboard'">
+    <div *ngIf="currentView === 'home' || currentView === 'dashboard'">
       <app-dashboard-view 
         [timesheetEntries]="timesheetEntries"
         (entryAdded)="onEntryAdded($event)"
         (entryEdited)="onEditEntry($event)">
       </app-dashboard-view>
     </div>
+
+    <!-- Dashboard View - No Calendar -->
+    <!-- <div *ngIf="currentView === 'dashboard'">
+      <app-dashboard-view 
+        [timesheetEntries]="timesheetEntries"
+        (entryAdded)="onEntryAdded($event)"
+        (entryEdited)="onEditEntry($event)">
+      </app-dashboard-view>
+    </div> -->
 
     <!-- Calendar View -->
     <div *ngIf="currentView === 'calendar'" class="grid grid-cols-1 gap-8">

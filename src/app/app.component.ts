@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/header/header.component';
 import { NavigationComponent } from './components/navigation/navigation.component';
-import { HomeViewComponent } from './components/home-view/home-view.component';
 import { DashboardViewComponent } from './components/dashboard-view/dashboard-view.component';
 import { CalendarViewComponent } from './components/calendar-view/calendar-view.component';
 import { StatsComponent } from './components/stats/stats.component';
@@ -18,7 +17,6 @@ import { EntryTableComponent, TableEntry } from './components/entry-table/entry-
     RouterOutlet,
     HeaderComponent,
     NavigationComponent,
-    HomeViewComponent,
     DashboardViewComponent,
     CalendarViewComponent,
     StatsComponent,
